@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Majada – Centro de Eventos, Hospedaje & Restaurante | Comayagua, Honduras</title>
+  <meta name="description" content="La Majada: Eventos, Bici Canopy, Piscina, Hospedaje y Restaurante en Comayagua. +4,900 reseñas en Google." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --verde:       #1a4a2e;
+      --verde2:      #2d7a52;
+      --dorado:      #c9a84c;
+      --teal:        #0e7c7b;
+      --crema:       #f7f2e8;
+      --oscuro:      #0e1c12;
+      --gris:        #5a5a5a;
+      --blanco:      #ffffff;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Lato', sans-serif; color: var(--oscuro); background: var(--blanco); overflow-x: hidden; }
+
+    /* ─────────────────── NAV ─────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 48px;
+      background: rgba(14, 28, 18, 0.93);
+      backdrop-filter: blur(12px);
+    }
+    .nav-logo { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+    .nav-logo img { height: 46px; width: 46px; object-fit: contain; background: #fff; border-radius: 6px; padding: 3px; }
+    .nav-logo-text { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; color: var(--dorado); letter-spacing: 1px; line-height: 1; }
+    .nav-logo-text span { color: rgba(255,255,255,0.55); font-family: 'Lato', sans-serif; font-size: 0.68rem; font-weight: 300; letter-spacing: 2.5px; text-transform: uppercase; display: block; margin-top: 3px; }
+    .nav-links { display: flex; gap: 26px; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.78); text-decoration: none; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; transition: color .2s; }
+    .nav-links a:hover { color: var(--dorado); }
+    .nav-cta { background: var(--dorado) !important; color: var(--oscuro) !important; padding: 9px 20px; border-radius: 4px; font-weight: 700 !important; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 26px; height: 2px; background: #fff; display: block; }
+
+    /* ─────────────────── HERO: KEN BURNS SLIDESHOW ─────────────────── */
+    .hero {
+      position: relative; height: 100vh; min-height: 620px; overflow: hidden;
+    }
+    .hero-slide {
+      position: absolute; inset: 0; opacity: 0;
+      transition: opacity 1.4s ease-in-out;
+      will-change: opacity;
+    }
+    .hero-slide.active { opacity: 1; z-index: 1; }
+    .hero-slide img {
+      width: 100%; height: 100%; object-fit: cover;
+      transform-origin: center center;
+    }
+    /* Ken Burns variants */
+    .hero-slide:nth-child(1) img  { animation: kb1 9s ease-in-out infinite alternate; }
+    .hero-slide:nth-child(2) img  { animation: kb2 11s ease-in-out infinite alternate; }
+    .hero-slide:nth-child(3) img  { animation: kb3 10s ease-in-out infinite alternate; }
+    .hero-slide:nth-child(4) img  { animation: kb4 12s ease-in-out infinite alternate; }
+    .hero-slide:nth-child(5) img  { animation: kb1 9s ease-in-out infinite alternate-reverse; }
+
+    @keyframes kb1 { from { transform: scale(1)    translate(0%,  0%); } to { transform: scale(1.14) translate(-3%, -2%); } }
+    @keyframes kb2 { from { transform: scale(1.1)  translate(-2%, 1%); } to { transform: scale(1)    translate( 2%, -1%); } }
+    @keyframes kb3 { from { transform: scale(1)    translate( 2%,-2%); } to { transform: scale(1.12) translate(-2%,  1%); } }
+    @keyframes kb4 { from { transform: scale(1.08) translate( 1%, 1%); } to { transform: scale(1)    translate(-2%, -2%); } }
+
+    .hero-overlay {
+      position: absolute; inset: 0; z-index: 2;
+      background: linear-gradient(to bottom, rgba(0,0,0,.38) 0%, rgba(0,0,0,.55) 100%);
+      display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 24px;
+    }
+    .hero-inner { max-width: 820px; }
+    .hero-badge {
+      display: inline-block; background: var(--dorado); color: var(--oscuro);
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase;
+      padding: 6px 22px; border-radius: 20px; margin-bottom: 26px;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 7.5vw, 6.2rem);
+      font-weight: 300;
+      color: #fff; line-height: 1.05; margin-bottom: 22px;
+      text-shadow: 0 2px 28px rgba(0,0,0,.35);
+      letter-spacing: -.5px;
+    }
+    .hero p { color: rgba(255,255,255,.88); font-size: 1.15rem; font-weight: 300; line-height: 1.75; margin-bottom: 38px; }
+    .hero-dots { display: flex; gap: 8px; justify-content: center; margin-bottom: 32px; }
+    .hero-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.4); cursor: pointer; transition: background .3s, transform .3s; border: none; }
+    .hero-dot.active { background: var(--dorado); transform: scale(1.3); }
+    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 15px 34px; border-radius: 5px; font-size: .95rem; font-weight: 700; text-decoration: none; letter-spacing: .5px; transition: transform .2s, box-shadow .2s; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+    .btn-primary { background: var(--dorado); color: var(--oscuro); }
+    .btn-outline { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.7); }
+    .btn-outline:hover { background: rgba(255,255,255,.1); }
+    .btn-verde { background: var(--verde); color: #fff; }
+    .btn-teal  { background: var(--teal);  color: #fff; }
+
+    /* ─────────────────── STATS ─────────────────── */
+    .stats { background: var(--oscuro); display: flex; justify-content: center; flex-wrap: wrap; }
+    .stat-item { padding: 26px 44px; text-align: center; border-right: 1px solid rgba(255,255,255,.1); }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--dorado); display: block; }
+    .stat-label { color: rgba(255,255,255,.5); font-size: .76rem; letter-spacing: 1px; text-transform: uppercase; }
+
+    /* ─────────────────── HISTORIA: PARALLAX IMAGES ─────────────────── */
+    #historia {
+      position: relative; min-height: 100vh;
+      background: var(--oscuro); overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      padding: 120px 24px;
+    }
+    /* Floating images layer */
+    .historia-bg {
+      position: absolute; inset: 0; pointer-events: none;
+    }
+    .himg {
+      position: absolute; border-radius: 12px; overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,.6);
+      will-change: transform;
+    }
+    .himg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    /* Subtle breathing animation on each image */
+    .himg:nth-child(1) { width: 320px; height: 240px; top: 8%;  left: -60px;  animation: hfloat1 8s ease-in-out infinite; }
+    .himg:nth-child(2) { width: 280px; height: 360px; top: 30%; right: -50px; animation: hfloat2 10s ease-in-out infinite; }
+    .himg:nth-child(3) { width: 260px; height: 195px; bottom: 10%; left: 5%;   animation: hfloat3 9s ease-in-out infinite; }
+    .himg:nth-child(4) { width: 200px; height: 150px; top: 5%;  right: 12%;  animation: hfloat1 7s ease-in-out infinite reverse; }
+    .himg:nth-child(5) { width: 230px; height: 310px; bottom: 6%; right: 4%;  animation: hfloat2 11s ease-in-out infinite reverse; }
+    @keyframes hfloat1 { 0%,100% { transform: translateY(0px) rotate(-1deg); } 50% { transform: translateY(-18px) rotate(1deg); } }
+    @keyframes hfloat2 { 0%,100% { transform: translateY(0px) rotate(1.5deg); } 50% { transform: translateY(-22px) rotate(-1deg); } }
+    @keyframes hfloat3 { 0%,100% { transform: translateY(0px) rotate(0.5deg); } 50% { transform: translateY(-14px) rotate(-1.5deg); } }
+
+    /* Parallax movement driven by scroll (updated by JS) */
+    .himg[data-speed] { transition: none; }
+
+    /* Dark vignette over bg images so text is readable */
+    .historia-bg::after {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, rgba(14,28,18,.55) 0%, rgba(14,28,18,.85) 100%);
+    }
+
+    /* Text content */
+    .historia-content {
+      position: relative; z-index: 2; max-width: 640px; text-align: center;
+    }
+    .section-tag { font-size: .73rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--dorado); margin-bottom: 12px; }
+    .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.18; margin-bottom: 20px; }
+    .divider { width: 52px; height: 3px; background: var(--dorado); margin: 18px auto 26px; }
+    .historia-content .section-title { color: #fff; }
+    .historia-content p { color: rgba(255,255,255,.78); font-size: 1.05rem; line-height: 1.8; margin-bottom: 16px; }
+    .historia-pills { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 28px; }
+    .pill { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); color: rgba(255,255,255,.8); font-size: .82rem; padding: 7px 16px; border-radius: 20px; letter-spacing: .5px; }
+
+    /* ─────────────────── SERVICIOS ─────────────────── */
+    #servicios { background: var(--blanco); padding: 88px 24px; }
+    .servicios-inner { max-width: 1100px; margin: 0 auto; }
+    .section-center { text-align: center; margin-bottom: 52px; }
+    .section-center .section-tag { color: var(--verde2); }
+    .section-center .section-title { color: var(--oscuro); }
+    .section-center .divider { margin: 16px auto 18px; }
+    .section-sub { color: var(--gris); font-size: 1rem; line-height: 1.75; max-width: 560px; margin: 0 auto; }
+    .servicios-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
+    .card { border-radius: 14px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,.09); transition: transform .3s, box-shadow .3s; }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 18px 48px rgba(0,0,0,.16); }
+    .card-img { aspect-ratio: 16/9; overflow: hidden; }
+    .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+    .card:hover .card-img img { transform: scale(1.06); }
+    .card-body { padding: 26px 28px; }
+    .card-badge { display: inline-block; background: var(--dorado); color: var(--oscuro); font-size: .68rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 3px 12px; border-radius: 10px; margin-bottom: 10px; }
+    .card-icon { font-size: 1.8rem; margin-bottom: 10px; }
+    .card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; margin-bottom: 10px; color: var(--oscuro); }
+    .card p { color: var(--gris); font-size: .9rem; line-height: 1.7; }
+    .card-list { list-style: none; margin-top: 14px; display: flex; flex-direction: column; gap: 6px; }
+    .card-list li { font-size: .84rem; color: var(--gris); padding-left: 18px; position: relative; }
+    .card-list li::before { content: '✓'; position: absolute; left: 0; color: var(--verde2); font-weight: 700; }
+
+    /* ─────────────────── EXPERIENCIAS: VIDEOS ─────────────────── */
+    #experiencias { background: var(--oscuro); padding: 88px 24px; }
+    .exp-inner { max-width: 1200px; margin: 0 auto; text-align: center; }
+    .exp-inner .section-tag { color: var(--dorado); }
+    .exp-inner h2 { color: #fff; }
+    .exp-inner .section-sub { color: rgba(255,255,255,.55); max-width: 560px; margin: 0 auto; }
+    .videos-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 52px;
+    }
+    .video-card {
+      position: relative; border-radius: 16px; overflow: hidden;
+      aspect-ratio: 16/9; background: #000;
+      box-shadow: 0 16px 48px rgba(0,0,0,.55);
+      transition: transform .3s, box-shadow .3s;
+    }
+    .video-card:hover { transform: translateY(-6px); box-shadow: 0 24px 60px rgba(0,0,0,.65); }
+    .video-card video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .video-card-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .video-card-label {
+      position: absolute; bottom: 0; left: 0; right: 0; padding: 40px 24px 20px;
+      background: linear-gradient(transparent, rgba(0,0,0,.82));
+      color: #fff; font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem; text-align: left; pointer-events: none;
+    }
+
+    /* ─────────────────── GALERÍA ─────────────────── */
+    #galeria { background: var(--crema); padding: 88px 24px; }
+    .galeria-inner { max-width: 1100px; margin: 0 auto; }
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 44px;
+    }
+    .g-item { border-radius: 10px; overflow: hidden; cursor: pointer; }
+    .g-item img { width: 100%; height: 220px; object-fit: cover; display: block; transition: transform .4s; }
+    .g-item:hover img { transform: scale(1.05); }
+    .g-item.tall img { height: 454px; }
+    .g-item.wide { grid-column: span 2; }
+    .g-item.wide img { height: 220px; }
+    .gallery-cta { text-align: center; margin-top: 36px; }
+
+    /* Lightbox */
+    .lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.93); z-index: 9999; align-items: center; justify-content: center; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 90vw; max-height: 88vh; border-radius: 6px; object-fit: contain; }
+    .lb-close { position: absolute; top: 20px; right: 28px; color: #fff; font-size: 2.4rem; cursor: pointer; line-height: 1; }
+
+    /* ─────────────────── TESTIMONIOS ─────────────────── */
+    #testimonios { background: var(--oscuro); padding: 88px 24px; }
+    .testi-inner { max-width: 1000px; margin: 0 auto; text-align: center; }
+    .testi-inner .section-tag { color: var(--dorado); }
+    .testi-inner .section-title { color: #fff; }
+    .rating-hero { margin: 22px 0 46px; }
+    .rating-hero .num { font-family: 'Cormorant Garamond', serif; font-size: 4rem; color: var(--dorado); line-height: 1; }
+    .rating-hero .stars { font-size: 1.3rem; color: var(--dorado); }
+    .rating-hero .label { color: rgba(255,255,255,.5); font-size: .8rem; letter-spacing: 1px; margin-top: 4px; }
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; text-align: left; }
+    .testi-card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 26px; }
+    .testi-stars { color: var(--dorado); font-size: .9rem; margin-bottom: 12px; }
+    .testi-text { color: rgba(255,255,255,.78); font-size: .9rem; line-height: 1.75; font-style: italic; margin-bottom: 18px; }
+    .testi-author { color: rgba(255,255,255,.4); font-size: .76rem; letter-spacing: 1px; text-transform: uppercase; }
+
+    /* ─────────────────── UBICACIÓN ─────────────────── */
+    #ubicacion { background: var(--blanco); padding: 88px 24px; }
+    .ubic-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+    .mapa-wrap { border-radius: 14px; overflow: hidden; box-shadow: 0 8px 40px rgba(0,0,0,.12); }
+    .mapa-wrap iframe { width: 100%; height: 400px; display: block; border: none; }
+    .ubic-info .section-title { color: var(--oscuro); font-size: 1.7rem; margin-bottom: 24px; }
+    .ubic-info .divider { margin: 0 0 24px; }
+    .info-item { display: flex; gap: 14px; margin-bottom: 22px; align-items: flex-start; }
+    .info-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 2px; }
+    .info-item h4 { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--verde2); margin-bottom: 4px; }
+    .info-item p, .info-item a { color: var(--gris); font-size: .94rem; text-decoration: none; line-height: 1.55; }
+    .info-item a:hover { color: var(--verde); }
+    .social-links { display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
+    .social-btn { display: flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 6px; font-size: .88rem; font-weight: 700; text-decoration: none; transition: opacity .2s; }
+    .social-btn:hover { opacity: .85; }
+    .s-fb { background: #1877f2; color: #fff; }
+    .s-wa { background: #25d366; color: #fff; }
+
+    /* ─────────────────── CONTACTO ─────────────────── */
+    #contacto {
+      background: linear-gradient(135deg, var(--verde) 0%, #1f6b45 100%);
+      padding: 88px 24px; text-align: center;
+    }
+    #contacto .section-tag { color: rgba(255,255,255,.65); }
+    #contacto .section-title { color: #fff; margin: 0 auto 14px; }
+    #contacto .divider { background: var(--dorado); margin: 16px auto 24px; }
+    #contacto .section-sub { color: rgba(255,255,255,.8); margin: 0 auto 38px; }
+    .form-wrap { max-width: 580px; margin: 0 auto; background: #fff; border-radius: 14px; padding: 40px; box-shadow: 0 24px 70px rgba(0,0,0,.25); text-align: left; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--oscuro); margin-bottom: 6px; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 15px; border: 1.5px solid #ddd; border-radius: 7px; font-family: 'Lato', sans-serif; font-size: .94rem; color: var(--oscuro); background: #fafafa; transition: border-color .2s; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--verde2); background: #fff; }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+    .form-submit { width: 100%; padding: 15px; background: var(--verde); color: #fff; border: none; border-radius: 7px; font-family: 'Lato', sans-serif; font-size: 1rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: background .2s, transform .2s; }
+    .form-submit:hover { background: var(--oscuro); transform: translateY(-1px); }
+
+    /* ─────────────────── FOOTER ─────────────────── */
+    footer { background: #060e08; color: rgba(255,255,255,.45); text-align: center; padding: 28px 24px; font-size: .82rem; line-height: 1.95; }
+    footer a { color: var(--dorado); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ─────────────────── TOAST ─────────────────── */
+    .toast { position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--verde2); color: #fff; padding: 14px 22px; border-radius: 8px; font-weight: 700; font-size: .93rem; box-shadow: 0 8px 28px rgba(0,0,0,.25); opacity: 0; transition: all .4s cubic-bezier(.34,1.56,.64,1); z-index: 9999; white-space: nowrap; }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    /* ─── BOTONES FLOTANTES GLOBALES ─── */
+    .float-btns {
+      position: fixed; bottom: 24px; right: 24px; z-index: 7000;
+      display: flex; flex-direction: column; gap: 12px; align-items: flex-end;
+    }
+    .float-btn {
+      display: flex; align-items: center; gap: 10px;
+      padding: 0 20px 0 16px; height: 52px; border-radius: 26px;
+      font-family: 'Lato', sans-serif; font-size: .9rem; font-weight: 700;
+      text-decoration: none; white-space: nowrap;
+      box-shadow: 0 6px 24px rgba(0,0,0,.28);
+      transition: transform .18s, box-shadow .18s;
+      border: none; cursor: pointer;
+    }
+    .float-btn:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 10px 32px rgba(0,0,0,.35); }
+    .float-btn svg { flex-shrink: 0; }
+    .float-btn-wa  { background: #25D366; color: #fff; }
+    .float-btn-res { background: var(--dorado); color: var(--oscuro); }
+    @media (max-width: 600px) {
+      .float-btns { bottom: 16px; right: 16px; gap: 10px; }
+      .float-btn { height: 46px; padding: 0 14px 0 12px; font-size: .82rem; }
+    }
+
+    /* ─── ADMIN PANEL ─── */
+    .admin-fab {
+      position: fixed; bottom: 24px; left: 24px; z-index: 8000;
+      width: 46px; height: 46px; border-radius: 50%;
+      background: rgba(20,34,20,.82); color: rgba(255,255,255,.7);
+      border: 1.5px solid rgba(255,255,255,.15);
+      font-size: 1.2rem; cursor: pointer; backdrop-filter: blur(8px);
+      transition: background .2s, transform .2s, color .2s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .admin-fab:hover { background: var(--verde); color: #fff; transform: scale(1.1); }
+
+    .admin-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 8001;
+      background: rgba(0,0,0,.4); backdrop-filter: blur(2px);
+    }
+    .admin-backdrop.open { display: block; }
+
+    .admin-panel {
+      position: fixed; top: 0; right: -440px; bottom: 0; z-index: 8002;
+      width: 420px; max-width: 95vw;
+      background: #fff;
+      box-shadow: -8px 0 40px rgba(0,0,0,.18);
+      display: flex; flex-direction: column;
+      transition: right .35s cubic-bezier(.4,0,.2,1);
+      font-family: 'Lato', sans-serif;
+    }
+    .admin-panel.open { right: 0; }
+
+    .admin-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 24px; background: var(--oscuro); flex-shrink: 0;
+    }
+    .admin-title { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--dorado); }
+    .admin-subtitle { font-size: .72rem; color: rgba(255,255,255,.45); letter-spacing: 1px; margin-top: 3px; }
+    .admin-close { background: none; border: none; color: rgba(255,255,255,.6); font-size: 1.8rem; cursor: pointer; line-height: 1; padding: 0 4px; }
+    .admin-close:hover { color: #fff; }
+
+    .admin-body { flex: 1; overflow-y: auto; padding: 20px 24px 100px; }
+
+    .admin-section-label {
+      font-size: .7rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--verde2); margin: 20px 0 10px; border-bottom: 1px solid #eee; padding-bottom: 6px;
+    }
+    .admin-section-label:first-child { margin-top: 4px; }
+
+    .admin-field { margin-bottom: 14px; }
+    .admin-field label { display: block; font-size: .78rem; font-weight: 700; color: #444; margin-bottom: 5px; }
+    .admin-field input, .admin-field textarea {
+      width: 100%; padding: 10px 13px; border: 1.5px solid #ddd; border-radius: 7px;
+      font-family: 'Lato', sans-serif; font-size: .9rem; color: var(--oscuro);
+      background: #fafafa; resize: vertical; transition: border-color .2s;
+    }
+    .admin-field input:focus, .admin-field textarea:focus { outline: none; border-color: var(--verde2); background: #fff; }
+
+    .admin-actions {
+      display: flex; gap: 10px; margin-top: 22px;
+      position: sticky; bottom: 0; background: #fff; padding: 14px 0 4px;
+      border-top: 1px solid #eee;
+    }
+    .admin-btn-save {
+      flex: 1; padding: 12px; background: var(--verde); color: #fff;
+      border: none; border-radius: 7px; font-family: 'Lato', sans-serif;
+      font-size: .9rem; font-weight: 700; cursor: pointer; transition: background .2s;
+    }
+    .admin-btn-save:hover { background: var(--oscuro); }
+    .admin-btn-reset {
+      padding: 12px 16px; background: #f5f5f5; color: #666;
+      border: 1.5px solid #ddd; border-radius: 7px; font-family: 'Lato', sans-serif;
+      font-size: .88rem; cursor: pointer; transition: background .2s;
+    }
+    .admin-btn-reset:hover { background: #eee; }
+    .admin-saved {
+      font-size: .82rem; color: var(--verde2); font-weight: 700;
+      text-align: center; margin-top: 10px; opacity: 0; transition: opacity .4s;
+    }
+    .admin-saved.show { opacity: 1; }
+
+    /* ─── Admin fotos ─── */
+    .admin-section-label.ap-toggle { cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    .admin-section-label.ap-toggle::after { content: '▾'; font-size: .9rem; color: var(--dorado); transition: transform .2s; }
+    .admin-section-label.ap-toggle.open::after { transform: rotate(-180deg); }
+    .admin-group { overflow: hidden; max-height: 0; transition: max-height .3s ease; }
+    .admin-group.open { max-height: 2000px; }
+    .ap-row { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid #f0f0f0; }
+    .ap-row:last-child { border-bottom: none; }
+    .ap-thumb { width: 58px; height: 42px; object-fit: cover; border-radius: 5px; border: 1.5px solid #ddd; flex-shrink: 0; }
+    .ap-name { flex: 1; font-size: .8rem; color: #444; font-weight: 600; line-height: 1.3; }
+    .ap-btn { background: var(--verde2); color: #fff; padding: 5px 11px; border-radius: 5px; cursor: pointer; font-size: .75rem; font-weight: 700; white-space: nowrap; border: none; line-height: 1.6; }
+    .ap-btn input[type=file] { display: none; }
+    .ap-btn:hover { background: var(--oscuro); }
+
+    /* ─────────────────── RESPONSIVE ─────────────────── */
+    @media (max-width: 960px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; flex-direction: column; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--oscuro); align-items: center; justify-content: center; gap: 32px; z-index: 999; }
+      .nav-links.open { display: flex; }
+      .nav-links a { font-size: 1.2rem; }
+      .hamburger { display: flex; }
+      .himg:nth-child(1) { width: 180px; height: 130px; }
+      .himg:nth-child(2) { width: 160px; height: 220px; right: -30px; }
+      .himg:nth-child(3), .himg:nth-child(4), .himg:nth-child(5) { display: none; }
+      .servicios-grid { grid-template-columns: 1fr; }
+      .videos-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .g-item.tall img { height: 220px; }
+      .g-item.wide { grid-column: span 1; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .ubic-inner { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .stat-item { padding: 20px 20px; }
+    }
+    @media (max-width: 540px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      .hero-btns, .social-links { flex-direction: column; align-items: center; }
+    }
+
+    /* ─── POPUP PROMOCIONAL ─── */
+    .promo-overlay {
+      display: none; position: fixed; inset: 0; z-index: 9500;
+      background: rgba(14,28,18,.72); backdrop-filter: blur(4px);
+      align-items: center; justify-content: center;
+    }
+    .promo-overlay.show { display: flex; }
+    .promo-modal {
+      background: #fff; border-radius: 18px; width: 92%; max-width: 500px;
+      overflow: hidden; box-shadow: 0 32px 80px rgba(0,0,0,.45);
+      animation: promoIn .45s cubic-bezier(.34,1.56,.64,1);
+    }
+    @keyframes promoIn { from { transform: scale(.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .promo-top {
+      background: var(--oscuro); padding: 36px 36px 28px;
+      text-align: center; position: relative;
+    }
+    .promo-tag {
+      font-family: 'Lato', sans-serif; font-size: .7rem; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--dorado); margin-bottom: 10px;
+    }
+    .promo-title {
+      font-family: 'Cormorant Garamond', serif; font-size: 2.6rem;
+      font-weight: 300; color: #fff; line-height: 1.1;
+    }
+    .promo-title em { color: var(--dorado); font-style: italic; }
+    .promo-close {
+      position: absolute; top: 14px; right: 18px;
+      background: none; border: none; color: rgba(255,255,255,.5);
+      font-size: 1.8rem; cursor: pointer; line-height: 1; padding: 4px;
+    }
+    .promo-close:hover { color: #fff; }
+    .promo-body { padding: 30px 36px 36px; }
+    .promo-desc {
+      font-family: 'Lato', sans-serif; font-size: .95rem; color: #555;
+      text-align: center; line-height: 1.65; margin-bottom: 24px;
+    }
+    .promo-desc strong { color: var(--verde); }
+    .promo-badges { display: flex; gap: 12px; margin-bottom: 24px; }
+    .promo-badge {
+      flex: 1; border: 1.5px solid #e0e0e0; border-radius: 12px;
+      padding: 16px 12px; text-align: center; cursor: pointer;
+      text-decoration: none; transition: all .2s;
+    }
+    .promo-badge:hover { border-color: var(--dorado); background: #fffbf0; transform: translateY(-2px); }
+    .promo-badge-icon { font-size: 1.8rem; margin-bottom: 6px; }
+    .promo-badge-name { font-family: 'Lato', sans-serif; font-size: .78rem; font-weight: 700; color: #333; letter-spacing: 1px; text-transform: uppercase; }
+    .promo-badge-val { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--verde2); font-weight: 600; }
+    .promo-cta {
+      width: 100%; padding: 14px; background: var(--dorado); color: var(--oscuro);
+      border: none; border-radius: 10px; font-family: 'Lato', sans-serif;
+      font-size: .88rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+      cursor: pointer; transition: background .2s;
+    }
+    .promo-cta:hover { background: var(--verde2); color: #fff; }
+    .promo-fine {
+      text-align: center; font-size: .72rem; color: #aaa; margin-top: 12px;
+      font-family: 'Lato', sans-serif;
+    }
+
+    /* ─── BURBUJA DE DESCUENTO ─── */
+    .wa-bubble {
+      position: absolute; bottom: 62px; right: 0;
+      background: #fff; border-radius: 12px 12px 0 12px;
+      padding: 9px 14px; white-space: nowrap;
+      box-shadow: 0 6px 24px rgba(0,0,0,.2);
+      font-family: 'Lato', sans-serif; font-size: .78rem; font-weight: 700;
+      color: var(--oscuro); pointer-events: none;
+      animation: bubblePop 1s cubic-bezier(.34,1.56,.64,1) .8s both;
+    }
+    .wa-bubble::after {
+      content: ''; position: absolute; bottom: -8px; right: 18px;
+      border: 8px solid transparent;
+      border-top-color: #fff; border-bottom: none; border-right: none;
+    }
+    .wa-bubble span { color: var(--verde2); }
+    @keyframes bubblePop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .float-btns { position: relative; }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <a href="#inicio" class="nav-logo">
+    <img src="fotos/foto_20.jpg" alt="La Majada" />
+    <div class="nav-logo-text">La Majada <span>Comayagua · Honduras</span></div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#historia">Nosotros</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#experiencias">Experiencias</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#ubicacion">Ubicación</a></li>
+    <li><a href="#contacto" class="nav-cta">Reservar</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- ═══ HERO: KEN BURNS SLIDESHOW ═══ -->
+<section class="hero" id="inicio">
+  <!-- Slides - empieza con foto_07 (piscina, imagen limpia y de alta calidad) -->
+  <div class="hero-slide active">
+    <img src="fotos/foto_07.jpg" alt="Piscina La Majada" />
+  </div>
+  <div class="hero-slide">
+    <img src="fotos/foto_12.jpg" alt="Restaurante La Majada" />
+  </div>
+  <div class="hero-slide">
+    <img src="fotos/foto_09.jpg" alt="Piscina nocturna La Majada" />
+  </div>
+  <div class="hero-slide">
+    <img src="fotos/foto_06.jpg" alt="Jardín La Majada" />
+  </div>
+  <div class="hero-slide">
+    <img src="fotos/foto_02.jpg" alt="Salón de eventos" />
+  </div>
+
+  <div class="hero-overlay">
+    <div class="hero-inner">
+      <div class="hero-badge">⭐ 4.9 · Más de 4,900 reseñas en Google</div>
+      <h1>Un Lugar Único<br>en Comayagua</h1>
+      <p>Eventos, Bici Canopy, Piscina, Hospedaje y Restaurante.<br>El escenario perfecto para bodas, celebraciones y convivencias.</p>
+      <div class="hero-dots" id="heroDots">
+        <button class="hero-dot active" onclick="goSlide(0)"></button>
+        <button class="hero-dot" onclick="goSlide(1)"></button>
+        <button class="hero-dot" onclick="goSlide(2)"></button>
+        <button class="hero-dot" onclick="goSlide(3)"></button>
+        <button class="hero-dot" onclick="goSlide(4)"></button>
+      </div>
+      <div class="hero-btns">
+        <a href="#contacto" class="btn btn-primary">Hacer una Reservación</a>
+        <a href="#servicios" class="btn btn-outline">Ver Servicios</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STATS ═══ -->
+<div class="stats">
+  <div class="stat-item"><span class="stat-num">4,900+</span><span class="stat-label">Reseñas en Google</span></div>
+  <div class="stat-item"><span class="stat-num">4.9 ⭐</span><span class="stat-label">Calificación promedio</span></div>
+  <div class="stat-item"><span class="stat-num">5 en 1</span><span class="stat-label">Servicios distintos</span></div>
+  <div class="stat-item"><span class="stat-num">Único</span><span class="stat-label">Bici Canopy en Comayagua</span></div>
+</div>
+
+<!-- ═══ NUESTRA HISTORIA: PARALLAX FLOATING IMAGES ═══ -->
+<section id="historia">
+  <div class="historia-bg" id="historiaBg">
+    <div class="himg" data-speed="-0.08"><img src="fotos/foto_02.jpg" alt="Salón eventos" /></div>
+    <div class="himg" data-speed="0.12"><img src="fotos/foto_09.jpg" alt="Piscina" /></div>
+    <div class="himg" data-speed="-0.06"><img src="fotos/foto_12.jpg" alt="Restaurante" /></div>
+    <div class="himg" data-speed="0.09"><img src="fotos/foto_05.jpg" alt="Habitación" /></div>
+    <div class="himg" data-speed="-0.1"><img src="fotos/foto_15.jpg" alt="Evento" /></div>
+  </div>
+
+  <div class="historia-content">
+    <p class="section-tag">Nuestra Historia</p>
+    <h2 class="section-title">Bienvenidos a<br><em>La Majada</em></h2>
+    <div class="divider"></div>
+    <p>Somos un destino único en Comayagua que nació del amor por la naturaleza y la hospitalidad hondureña. Desde nuestros inicios, hemos sido el escenario de miles de bodas, quinceañeras, reuniones y convivencias que se convirtieron en recuerdos para siempre.</p>
+    <p>Contamos con salones de eventos, el único Bici Canopy de Comayagua, piscina, cabañas y restaurante — todo rodeado de la naturaleza más hermosa de Honduras.</p>
+    <div class="historia-pills">
+      <span class="pill">🎊 Eventos</span>
+      <span class="pill">🚲 Bici Canopy</span>
+      <span class="pill">🏊 Piscina</span>
+      <span class="pill">🛏️ Hospedaje</span>
+      <span class="pill">🍽️ Restaurante</span>
+      <span class="pill">🌿 Naturaleza</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICIOS ═══ -->
+<section id="servicios">
+  <div class="servicios-inner">
+    <div class="section-center">
+      <p class="section-tag">Lo que ofrecemos</p>
+      <h2 class="section-title">Nuestros Servicios</h2>
+      <div class="divider"></div>
+      <p class="section-sub">Todo lo que necesitas para una experiencia completa, en un mismo lugar.</p>
+    </div>
+    <div class="servicios-grid">
+      <div class="card">
+        <div class="card-img"><img src="fotos/foto_02.jpg" alt="Centro de Eventos" loading="lazy" /></div>
+        <div class="card-body">
+          <div class="card-icon">🎊</div>
+          <h3>Centro de Eventos</h3>
+          <p>Salones amplios y decorados para tus celebraciones más importantes con atención personalizada.</p>
+          <ul class="card-list">
+            <li>Bodas y quinceañeras</li>
+            <li>Cumpleaños y reuniones</li>
+            <li>Eventos corporativos y religiosos</li>
+            <li>20% de descuento en cotizaciones</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img"><img src="fotos/foto_29.jpg" alt="Bici Canopy – Aventura en La Majada" loading="lazy" /></div>
+        <div class="card-body">
+          <div class="card-badge">Único en Comayagua</div>
+          <div class="card-icon">🚲</div>
+          <h3>Bici Canopy</h3>
+          <p>Una experiencia de aventura sin igual: recorre el canopy en bicicleta suspendida en las alturas.</p>
+          <ul class="card-list">
+            <li>Único en toda Comayagua</li>
+            <li>Para toda la familia</li>
+            <li>Experiencia de naturaleza y adrenalina</li>
+            <li>Grupos y paquetes disponibles</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img"><img src="fotos/foto_09.jpg" alt="Piscina y Hospedaje" loading="lazy" /></div>
+        <div class="card-body">
+          <div class="card-icon">🏊</div>
+          <h3>Piscina & Hospedaje</h3>
+          <p>Relájate en nuestra piscina con jacuzzi y descansa en nuestras cabañas rodeadas de naturaleza.</p>
+          <ul class="card-list">
+            <li>Piscina para adultos y niños</li>
+            <li>Jacuzzi</li>
+            <li>Cabañas grupales</li>
+            <li>Paquetes con todo incluido</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img"><img src="fotos/foto_12.jpg" alt="Restaurante" loading="lazy" /></div>
+        <div class="card-body">
+          <div class="card-icon">🍽️</div>
+          <h3>Restaurante</h3>
+          <p>Gastronomía hondureña en nuestra terraza abierta rodeada de jardines tropicales.</p>
+          <ul class="card-list">
+            <li>Cocina hondureña y regional</li>
+            <li>Degustaciones de cortesía</li>
+            <li>Catering para eventos</li>
+            <li>Abierto al público general</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EXPERIENCIAS: 1 → 4 → 16 SCROLL GRID ═══ -->
+<section id="experiencias">
+  <div class="exp-inner">
+    <div class="section-heading">
+      <p class="section-tag">Momentos Reales</p>
+      <h2>Experiencias en La Majada</h2>
+      <p class="section-sub">Videos reales de eventos y convivencias en nuestras instalaciones</p>
+    </div>
+    <div class="videos-grid">
+      <div class="video-card">
+        <img class="video-card-poster" src="fotos/foto_02.jpg" alt="Poster evento" />
+        <video autoplay muted loop playsinline poster="fotos/foto_02.jpg">
+          <source src="videos/video_00001.mp4" type="video/mp4">
+        </video>
+        <div class="video-card-label" id="vid1-label">Evento en La Majada</div>
+      </div>
+      <div class="video-card">
+        <img class="video-card-poster" src="fotos/foto_15.jpg" alt="Poster convivencia" />
+        <video autoplay muted loop playsinline poster="fotos/foto_15.jpg">
+          <source src="videos/video_00003.mp4" type="video/mp4">
+        </video>
+        <div class="video-card-label" id="vid2-label">Convivencia</div>
+      </div>
+      <!-- VIDEO 3: oculto hasta que se configure en el panel -->
+      <div class="video-card" id="vid3-card" style="display:none;">
+        <video id="vid3-el" autoplay muted loop playsinline>
+          <source id="vid3-src" src="" type="video/mp4">
+        </video>
+        <div class="video-card-label" id="vid3-label">Video 3</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GALERÍA ═══ -->
+<section id="galeria">
+  <div class="galeria-inner">
+    <div class="section-center">
+      <p class="section-tag" style="color:var(--verde2)">Nuestro Espacio</p>
+      <h2 class="section-title">Galería</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="gallery-grid">
+      <div class="g-item tall" onclick="openLB('fotos/foto_07.jpg')"><img src="fotos/foto_07.jpg" alt="Piscina" loading="lazy" /></div>
+      <div class="g-item" onclick="openLB('fotos/foto_02.jpg')"><img src="fotos/foto_02.jpg" alt="Salón eventos" loading="lazy" /></div>
+      <div class="g-item" onclick="openLB('fotos/foto_12.jpg')"><img src="fotos/foto_12.jpg" alt="Restaurante" loading="lazy" /></div>
+      <div class="g-item wide" onclick="openLB('fotos/foto_09.jpg')"><img src="fotos/foto_09.jpg" alt="Piscina noche" loading="lazy" /></div>
+      <div class="g-item" onclick="openLB('fotos/foto_05.jpg')"><img src="fotos/foto_05.jpg" alt="Habitación" loading="lazy" /></div>
+      <div class="g-item" onclick="openLB('fotos/foto_16.jpg')"><img src="fotos/foto_16.jpg" alt="Grupo en La Majada" loading="lazy" /></div>
+      <div class="g-item" onclick="openLB('fotos/foto_10.jpg')"><img src="fotos/foto_10.jpg" alt="Sala corporativa" loading="lazy" /></div>
+      <div class="g-item wide" onclick="openLB('fotos/foto_06.jpg')"><img src="fotos/foto_06.jpg" alt="Jardín exterior" loading="lazy" /></div>
+      <div class="g-item" onclick="openLB('fotos/foto_04.jpg')"><img src="fotos/foto_04.jpg" alt="Habitación" loading="lazy" /></div>
+      <div class="g-item" onclick="openLB('fotos/foto_29.jpg')"><img src="fotos/foto_29.jpg" alt="Áreas exteriores" loading="lazy" /></div>
+      <div class="g-item" onclick="openLB('fotos/foto_14.jpg')"><img src="fotos/foto_14.jpg" alt="Evento en La Majada" loading="lazy" /></div>
+    </div>
+    <div class="gallery-cta">
+      <a href="https://www.facebook.com/Lamajadacomayagua/photos" target="_blank" class="btn btn-verde">Ver más fotos en Facebook →</a>
+    </div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" onclick="closeLB()">
+  <span class="lb-close" onclick="closeLB()">×</span>
+  <img id="lbImg" src="" alt="" onclick="event.stopPropagation()" />
+</div>
+
+<!-- ═══ TESTIMONIOS ═══ -->
+<section id="testimonios">
+  <div class="testi-inner">
+    <p class="section-tag">Lo que dicen de nosotros</p>
+    <h2 class="section-title">Reseñas de Clientes</h2>
+    <div class="rating-hero">
+      <div class="num">4.9</div>
+      <div class="stars">⭐⭐⭐⭐⭐</div>
+      <div class="label">Más de 4,900 reseñas en Google</div>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+        <p class="testi-text">"Un lugar increíble. Celebramos la boda de mi hija aquí y fue todo lo que soñamos. La atención, la comida, el ambiente... simplemente perfecto."</p>
+        <span class="testi-author">— María L. · Google</span>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+        <p class="testi-text">"El mejor lugar para descansar en Comayagua. Las instalaciones son hermosas, la piscina espectacular y el equipo muy amable. Volveré definitivamente."</p>
+        <span class="testi-author">— Carlos R. · Google</span>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+        <p class="testi-text">"El bici canopy es una experiencia única que no existe en ningún otro lado en Comayagua. Mis hijos quedaron fascinados. 100% recomendado."</p>
+        <span class="testi-author">— Ana P. · Google</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ UBICACIÓN ═══ -->
+<section id="ubicacion">
+  <div class="ubic-inner">
+    <div class="mapa-wrap">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3870.5!2d-87.6338!3d14.4521!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f6ba62f8f1c3b0d%3A0x0!2sLa%20Majada%20Comayagua!5e0!3m2!1ses!2shn!4v1" allowfullscreen="" loading="lazy" title="Ubicación La Majada"></iframe>
+    </div>
+    <div class="ubic-info">
+      <p class="section-tag" style="color:var(--verde2)">Cómo Llegar</p>
+      <h3 class="section-title">Encuéntranos</h3>
+      <div class="divider"></div>
+      <div class="info-item">
+        <span class="info-icon">📍</span>
+        <div><h4>Dirección</h4><p>Calle Principal Aldea La Jaguita, Km 2.5<br>Aldea El Matasano – PANACOMA<br>Comayagua, Honduras</p></div>
+      </div>
+      <div class="info-item">
+        <span class="info-icon">🕐</span>
+        <div><h4>Horario</h4><p>Lunes a Domingo: 10:00 am – 5:00 pm<br><small style="color:#aaa">Eventos con horario especial</small></p></div>
+      </div>
+      <div class="info-item">
+        <span class="info-icon">📞</span>
+        <div><h4>Teléfono</h4><a href="tel:+50489642027">8964-2027</a></div>
+      </div>
+      <div class="info-item">
+        <span class="info-icon">💬</span>
+        <div><h4>WhatsApp</h4><a href="https://wa.me/50489642027?text=Hola%2C%20me%20interesa%20hacer%20una%20reservaci%C3%B3n%20en%20La%20Majada" target="_blank">Escríbenos por WhatsApp</a></div>
+      </div>
+      <div class="social-links">
+        <a href="https://www.facebook.com/Lamajadacomayagua" target="_blank" class="social-btn s-fb">📘 Facebook</a>
+        <a href="https://wa.me/50489642027" target="_blank" class="social-btn s-wa">💬 WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACTO ═══ -->
+<section id="contacto">
+  <p class="section-tag">Contáctanos</p>
+  <h2 class="section-title">Haz tu Reservación</h2>
+  <div class="divider"></div>
+  <p class="section-sub">Cuéntanos sobre tu evento y te contactamos a la brevedad para coordinar todos los detalles.</p>
+  <div class="form-wrap">
+    <form id="reservaForm" onsubmit="enviarWA(event)">
+      <div class="form-row">
+        <div class="form-group"><label>Nombre completo</label><input type="text" id="fn" placeholder="Tu nombre" required /></div>
+        <div class="form-group"><label>Teléfono</label><input type="tel" id="ft" placeholder="9999-9999" required /></div>
+      </div>
+      <div class="form-group"><label>Correo electrónico</label><input type="email" id="fe" placeholder="tu@correo.com" /></div>
+      <div class="form-group">
+        <label>Tipo de servicio</label>
+        <select id="fs" required>
+          <option value="" disabled selected>Selecciona un servicio</option>
+          <option>Evento – Boda</option>
+          <option>Evento – Quinceañera</option>
+          <option>Evento – Cumpleaños</option>
+          <option>Evento – Corporativo / Religioso</option>
+          <option>Bici Canopy</option>
+          <option>Piscina / Día de Campo</option>
+          <option>Hospedaje / Cabañas</option>
+          <option>Restaurante</option>
+          <option>Paquete Todo Incluido</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Fecha</label><input type="date" id="fd" /></div>
+      <div class="form-group"><label>Mensaje</label><textarea id="fm" placeholder="Cuéntanos más sobre lo que necesitas..."></textarea></div>
+      <button type="submit" class="form-submit">Enviar por WhatsApp →</button>
+    </form>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <p><strong style="color:rgba(255,255,255,.78)">La Majada – Centro de Eventos & Convivencias</strong></p>
+  <p>Calle Principal Aldea La Jaguita, Km 2.5, PANACOMA, Comayagua, Honduras &nbsp;·&nbsp; <a href="tel:+50489642027">8964-2027</a></p>
+  <p style="margin-top:8px;">
+    <a href="https://www.facebook.com/Lamajadacomayagua" target="_blank">Facebook</a> &nbsp;·&nbsp;
+    <a href="https://wa.me/50489642027" target="_blank">WhatsApp</a>
+  </p>
+  <p style="margin-top:12px;font-size:.74rem;color:rgba(255,255,255,.25);">© 2025 La Majada. Todos los derechos reservados.</p>
+</footer>
+
+<div class="toast" id="toast">✅ ¡Abriendo WhatsApp con tu solicitud!</div>
+
+<!-- ═══ BOTONES FLOTANTES ═══ -->
+<!-- ═══ POPUP PROMOCIONAL ═══ -->
+<div class="promo-overlay" id="promoOverlay" onclick="promoClose(event)">
+  <div class="promo-modal">
+    <div class="promo-top">
+      <button class="promo-close" onclick="promoClose(null,true)">×</button>
+      <div class="promo-tag">Oferta especial · Junio 2026</div>
+      <div class="promo-title">¡Reserva este<br><em>mes y ahorra!</em></div>
+    </div>
+    <div class="promo-body">
+      <p class="promo-desc">
+        Solo durante <strong>junio</strong>, obtén un descuento especial<br>
+        al reservar directamente por WhatsApp.
+      </p>
+      <div class="promo-badges">
+        <a class="promo-badge" href="https://wa.me/50489642027?text=Hola%2C%20quiero%20el%20descuento%20de%20junio%20en%20HABITACI%C3%93N" target="_blank" onclick="promoClose(null,true)">
+          <div class="promo-badge-icon">🛏️</div>
+          <div class="promo-badge-name">Habitación</div>
+          <div class="promo-badge-val">20% OFF</div>
+        </a>
+        <a class="promo-badge" href="https://wa.me/50489642027?text=Hola%2C%20quiero%20el%20descuento%20de%20junio%20en%20EVENTO" target="_blank" onclick="promoClose(null,true)">
+          <div class="promo-badge-icon">🎊</div>
+          <div class="promo-badge-name">Evento</div>
+          <div class="promo-badge-val">15% OFF</div>
+        </a>
+      </div>
+      <button class="promo-cta" onclick="promoWA()">Escribir por WhatsApp ahora →</button>
+      <p class="promo-fine">Válido solo en junio 2026 · Sujeto a disponibilidad</p>
+    </div>
+  </div>
+</div>
+
+<div class="float-btns">
+  <div class="wa-bubble">¡Escríbenos y obtén <span>descuento</span>!</div>
+  <a class="float-btn float-btn-wa" id="floatWa"
+     href="https://wa.me/50489642027?text=Hola%2C%20me%20interesa%20hacer%20una%20reservaci%C3%B3n%20en%20La%20Majada"
+     target="_blank" rel="noopener">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.117 1.523 5.843L.057 23.888c-.058.224.03.451.216.537a.5.5 0 0 0 .516-.064l5.823-3.816A11.934 11.934 0 0 0 12 22c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.5a9.431 9.431 0 0 1-4.832-1.328l-.346-.207-3.588 2.352 1.198-4.4-.226-.358A9.432 9.432 0 0 1 2.5 12C2.5 6.71 6.71 2.5 12 2.5S21.5 6.71 21.5 12 17.29 21.5 12 21.5z"/></svg>
+    WhatsApp
+  </a>
+  <a class="float-btn float-btn-res" href="#contacto">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    Hacer Reserva
+  </a>
+</div>
+
+<!-- ═══ PANEL DE ADMINISTRACIÓN ═══ -->
+<button class="admin-fab" id="adminFab" onclick="toggleAdmin()" title="Panel de administración">⚙</button>
+
+<div class="admin-panel" id="adminPanel">
+  <div class="admin-header">
+    <div>
+      <div class="admin-title">⚙ Panel de Edición</div>
+      <div class="admin-subtitle">La Majada – Cambios de contenido</div>
+    </div>
+    <button class="admin-close" onclick="toggleAdmin()">×</button>
+  </div>
+
+  <div class="admin-body">
+
+    <!-- FOTOS HERO -->
+    <div class="admin-section-label ap-toggle" onclick="apToggle(this,'g-hero')">📸 Fotos Hero (inicio)</div>
+    <div class="admin-group" id="g-hero">
+      <div class="ap-row"><img class="ap-thumb" src="fotos/foto_07.jpg" data-apk="h0"><span class="ap-name">Slide 1</span><label class="ap-btn">Cambiar<input type="file" accept="image/*" onchange="apCambiar(this,'h0')"></label></div>
+      <div class="ap-row"><img class="ap-thumb" src="fotos/foto_12.jpg" data-apk="h1"><span class="ap-name">Slide 2</span><label class="ap-btn">Cambiar<input type="file" accept="image/*" onchange="apCambiar(this,'h1')"></label></div>
+      <div class="ap-row"><img class="ap-thumb" src="fotos/foto_09.jpg" data-apk="h2"><span class="ap-name">Slide 3</span><label class="ap-btn">Cambiar<input type="file" accept="image/*" onchange="apCambiar(this,'h2')"></label></div>
+      <div class="ap-row"><img class="ap-thumb" src="fotos/foto_06.jpg" data-apk="h3"><span class="ap-name">Slide 4</span><label class="ap-btn">Cambiar<input type="file" accept="image/*" onchange="apCambiar(this,'h3')"></label></div>
+      <div class="ap-row"><img class="ap-thumb" src="fotos/foto_02.jpg" data-apk="h4"><span class="ap-name">Slide 5</span><label class="ap-btn">Cambiar<input type="file" accept="image/*" onchange="apCambiar(this,'h4')"></label></div>
+    </div>
+
+    <!-- FOTOS SERVICIOS -->
+    <div class="admin-section-label ap-toggle" onclick="apToggle(this,'g-svc')">🏨 Fotos Servicios</div>
+    <div class="admin-group" id="g-svc">
+      <div class="ap-row"><img class="ap-thumb" src="fotos/foto_02.jpg" data-apk="sv0"><span class="ap-name">Centro de Eventos</span><label class="ap-btn">Cambiar<input type="file" accept="image/*" onchange="apCambiar(this,'sv0')"></label></div>
+      <div class="ap-row"><img class="ap-thumb" src="fotos/foto_29.jpg" data-apk="sv1"><span class="ap-name">Bici Canopy</span><label class="ap-btn">Cambiar<input type="file" accept="image/*" onchange="apCambiar(this,'sv1')"></label></div>
+      <div class="ap-row"><img class="ap-thumb" src="fotos/foto_09.jpg" data-apk="sv2"><span class="ap-name">Piscina & Hospedaje</span><label class="ap-btn">Cambiar<input type="file" accept="image/*" onchange="apCambiar(this,'sv2')"></label></div>
+      <div class="ap-row"><img class="ap-thumb" src="fotos/foto_12.jpg" data-apk="sv3"><span class="ap-name">Restaurante</span><label class="ap-btn">Cambiar<input type="file" accept="image/*" onchange="apCambiar(this,'sv3')"></label></div>
+    </div>
+
+    <!-- FOTOS GALERÍA -->
+    <div class="admin-section-label ap-toggle" onclick="apToggle(this,'g-gal')">🖼️ Fotos Galería</div>
+    <div class="admin-group" id="g-gal">
+      <div class="ap-row"><img class="ap-thumb" src="fotos/foto_07.jpg" data-apk="ga0"><span class="ap-name">Galería 1</span><label class="ap-btn">Cambiar<input type="file" accept="image/*" onchange="apCambiar(this,'ga0')"></label></div>
+      <div class="ap-row"><img class="ap-thumb" src="fotos/foto_02.jpg" data-apk="ga1"><span class="ap-name">Galería 2</span><label class="ap-btn">Cambiar<input type="file" accept="image/*" onchange="apCambiar(this,'ga1')"></label></div>
+      <div class="ap-row"><img class="ap-thumb" src="fotos/foto_12.jpg" data-apk="ga2"><span class="ap-name">Galería 3</span><label class="ap-btn">Cambiar<input type="file" accept="image/*" onchange="apCambiar(this,'ga2')"></label></div>
+      <div class="ap-row"><img class="ap-thumb" src="fotos/foto_09.jpg" data-apk="ga3"><span class="ap-name">Galería 4</span><label class="ap-btn">Cambiar<input type="file" accept="image/*" onchange="apCambiar(this,'ga3')"></label></div>
+      <div class="ap-row"><img class="ap-thumb" src="fotos/foto_05.jpg" data-apk="ga4"><span class="ap-name">Galería 5</span><label class="ap-btn">Cambiar<input type="file" accept="image/*" onchange="apCambiar(this,'ga4')"></label></div>
+      <div class="ap-row"><img class="ap-thumb" src="fotos/foto_16.jpg" data-apk="ga5"><span class="ap-name">Galería 6</span><label class="ap-btn">Cambiar<input type="file" accept="image/*" onchange="apCambiar(this,'ga5')"></label></div>
+      <div class="ap-row"><img class="ap-thumb" src="fotos/foto_10.jpg" data-apk="ga6"><span class="ap-name">Galería 7</span><label class="ap-btn">Cambiar<input type="file" accept="image/*" onchange="apCambiar(this,'ga6')"></label></div>
+      <div class="ap-row"><img class="ap-thumb" src="fotos/foto_06.jpg" data-apk="ga7"><span class="ap-name">Galería 8</span><label class="ap-btn">Cambiar<input type="file" accept="image/*" onchange="apCambiar(this,'ga7')"></label></div>
+      <div class="ap-row"><img class="ap-thumb" src="fotos/foto_04.jpg" data-apk="ga8"><span class="ap-name">Galería 9</span><label class="ap-btn">Cambiar<input type="file" accept="image/*" onchange="apCambiar(this,'ga8')"></label></div>
+      <div class="ap-row"><img class="ap-thumb" src="fotos/foto_29.jpg" data-apk="ga9"><span class="ap-name">Galería 10</span><label class="ap-btn">Cambiar<input type="file" accept="image/*" onchange="apCambiar(this,'ga9')"></label></div>
+      <div class="ap-row"><img class="ap-thumb" src="fotos/foto_14.jpg" data-apk="ga10"><span class="ap-name">Galería 11</span><label class="ap-btn">Cambiar<input type="file" accept="image/*" onchange="apCambiar(this,'ga10')"></label></div>
+    </div>
+
+    <!-- VIDEOS -->
+    <div class="admin-section-label ap-toggle" onclick="apToggle(this,'g-vid')">🎬 Videos – Experiencias</div>
+    <div class="admin-group" id="g-vid">
+      <div class="admin-field" style="margin-top:10px">
+        <label>Título Video 1</label>
+        <input type="text" id="ad-vid1" placeholder="Evento en La Majada" />
+      </div>
+      <div class="admin-field">
+        <label>Título Video 2</label>
+        <input type="text" id="ad-vid2" placeholder="Convivencia" />
+      </div>
+      <div class="admin-field">
+        <label>Video 3 – Nombre del archivo</label>
+        <input type="text" id="ad-vid3-file" placeholder="video_00002.mp4" />
+        <small style="color:#888;font-size:.72rem;">Copia el .mp4 a la carpeta <strong>videos/</strong> y escribe el nombre exacto aquí</small>
+      </div>
+      <div class="admin-field">
+        <label>Título Video 3</label>
+        <input type="text" id="ad-vid3-label" placeholder="Ej: Celebración en La Majada" />
+      </div>
+    </div>
+
+    <!-- TEXTOS -->
+    <div class="admin-section-label ap-toggle" onclick="apToggle(this,'g-txt')">✏️ Textos y Contacto</div>
+    <div class="admin-group" id="g-txt">
+      <div class="admin-field" style="margin-top:10px">
+        <label>Título principal (Hero)</label>
+        <input type="text" id="ad-htitle" placeholder="Un Lugar Único en Comayagua" />
+      </div>
+      <div class="admin-field">
+        <label>Subtítulo del Hero</label>
+        <textarea id="ad-hsub" rows="2" placeholder="Eventos, Bici Canopy, Piscina, Hospedaje y Restaurante..."></textarea>
+      </div>
+      <div class="admin-field">
+        <label>Párrafo "Nosotros"</label>
+        <textarea id="ad-about" rows="3" placeholder="Somos un destino único en Comayagua..."></textarea>
+      </div>
+      <div class="admin-field">
+        <label>Teléfono</label>
+        <input type="tel" id="ad-tel" placeholder="8964-2027" />
+      </div>
+      <div class="admin-field">
+        <label>WhatsApp (código + número)</label>
+        <input type="tel" id="ad-wa" placeholder="50489642027" />
+      </div>
+      <div class="admin-field">
+        <label>Horario de atención</label>
+        <input type="text" id="ad-horario" placeholder="Lunes a Domingo: 10:00 am – 5:00 pm" />
+      </div>
+      <div class="admin-field">
+        <label>Dirección completa</label>
+        <textarea id="ad-dir" rows="2" placeholder="Calle Principal Aldea La Jaguita, Km 2.5..."></textarea>
+      </div>
+      <div class="admin-field">
+        <label>Notas / Cambios pendientes</label>
+        <textarea id="ad-notas" rows="3" placeholder="Ej: Agregar nuevo servicio, cambiar precio..."></textarea>
+      </div>
+    </div>
+
+    <div class="admin-actions">
+      <button class="admin-btn-save" onclick="adminGuardar()">💾 Guardar Todo</button>
+      <button class="admin-btn-reset" onclick="adminReset()">↺ Restablecer</button>
+    </div>
+    <div class="admin-saved" id="adminSaved">✅ Cambios guardados</div>
+  </div>
+</div>
+<div class="admin-backdrop" id="adminBackdrop" onclick="toggleAdmin()"></div>
+
+<script>
+/* ── NAV ── */
+function toggleMenu() { document.getElementById('navLinks').classList.toggle('open'); }
+document.querySelectorAll('.nav-links a').forEach(function(l) {
+  l.addEventListener('click', function() { document.getElementById('navLinks').classList.remove('open'); });
+});
+
+/* ── HERO SLIDESHOW ── */
+var slides = document.querySelectorAll('.hero-slide');
+var dots   = document.querySelectorAll('.hero-dot');
+var cur = 0, heroTimer;
+
+function goSlide(n) {
+  slides[cur].classList.remove('active');
+  dots[cur].classList.remove('active');
+  cur = (n + slides.length) % slides.length;
+  slides[cur].classList.add('active');
+  dots[cur].classList.add('active');
+  clearInterval(heroTimer);
+  heroTimer = setInterval(function(){ goSlide(cur + 1); }, 7000);
+}
+heroTimer = setInterval(function(){ goSlide(cur + 1); }, 7000);
+
+/* ── HISTORIA PARALLAX ── */
+var hImgs = document.querySelectorAll('.himg[data-speed]');
+var historiaSection = document.getElementById('historia');
+
+function updateParallax() {
+  var rect = historiaSection.getBoundingClientRect();
+  var visible = rect.top < window.innerHeight && rect.bottom > 0;
+  if (!visible) return;
+  var scrolled = window.innerHeight / 2 - rect.top - rect.height / 2;
+  hImgs.forEach(function(img) {
+    var speed = parseFloat(img.getAttribute('data-speed'));
+    img.style.transform = 'translateY(' + (scrolled * speed) + 'px)';
+  });
+}
+
+/* ── SCROLL HANDLER ── */
+function onScroll() {
+  updateParallax();
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll(); // init
+
+/* ── LIGHTBOX ── */
+function openLB(src) {
+  document.getElementById('lbImg').src = src;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLB() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLB(); });
+
+/* ── ADMIN FOTOS ── */
+function apToggle(lbl, groupId) {
+  lbl.classList.toggle('open');
+  document.getElementById(groupId).classList.toggle('open');
+}
+
+function apCambiar(input, key) {
+  if (!input.files || !input.files[0]) return;
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    var img = new Image();
+    img.onload = function() {
+      var canvas = document.createElement('canvas');
+      var maxW = 1400;
+      var scale = Math.min(1, maxW / img.width);
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      var q = 0.85, data;
+      do { data = canvas.toDataURL('image/jpeg', q); q -= 0.1; } while (data.length > 500000 && q > 0.4);
+      try {
+        localStorage.setItem('lm_img_' + key, data);
+      } catch(err) {
+        alert('Foto demasiado grande. Usa una imagen más pequeña.'); return;
+      }
+      apAplicar(key, data);
+      var thumb = document.querySelector('[data-apk="' + key + '"]');
+      if (thumb) thumb.src = data;
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(input.files[0]);
+}
+
+function apAplicar(key, src) {
+  var m = key.match(/^([a-z]+)(\d+)$/);
+  if (!m) return;
+  var t = m[1], i = parseInt(m[2]), el;
+  if (t === 'h') {
+    el = document.querySelectorAll('.hero-slide img')[i];
+  } else if (t === 'sv') {
+    el = document.querySelectorAll('.card-img img')[i];
+  } else if (t === 'ga') {
+    var gItem = document.querySelectorAll('.g-item')[i];
+    if (gItem) {
+      el = gItem.querySelector('img');
+      var s = src;
+      gItem.onclick = function() { openLB(s); };
+    }
+  }
+  if (el) el.src = src;
+}
+
+/* ── ADMIN PANEL ── */
+function toggleAdmin() {
+  var panel    = document.getElementById('adminPanel');
+  var backdrop = document.getElementById('adminBackdrop');
+  var isOpen   = panel.classList.contains('open');
+  if (isOpen) {
+    panel.classList.remove('open');
+    backdrop.classList.remove('open');
+    document.body.style.overflow = '';
+  } else {
+    adminCargar();
+    panel.classList.add('open');
+    backdrop.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+}
+
+var ADMIN_FIELDS = {
+  'ad-tel':     { selector: 'a[href^="tel"]',    attr: 'href', prefix: 'tel:+504', display: true },
+  'ad-wa':      null,
+  'ad-horario': { selector: '.info-item p',       index: 1 },
+  'ad-dir':     { selector: '.info-item p',       index: 0 },
+  'ad-htitle':  { selector: '.hero h1',           text: true },
+  'ad-hsub':    { selector: '.hero p',            text: true },
+  'ad-about':   { selector: '.historia-content p', text: true, index: 0 },
+  'ad-notas':   null
+};
+
+function adminCargar() {
+  var saved = JSON.parse(localStorage.getItem('lm_admin') || '{}');
+  ['ad-tel','ad-wa','ad-horario','ad-dir','ad-htitle','ad-hsub','ad-about','ad-notas',
+   'ad-vid1','ad-vid2','ad-vid3-file','ad-vid3-label'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el && saved[id]) el.value = saved[id];
+  });
+}
+
+function adminGuardar() {
+  var data = {};
+  ['ad-tel','ad-wa','ad-horario','ad-dir','ad-htitle','ad-hsub','ad-about','ad-notas',
+   'ad-vid1','ad-vid2','ad-vid3-file','ad-vid3-label'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) data[id] = el.value;
+  });
+  localStorage.setItem('lm_admin', JSON.stringify(data));
+
+  // Aplicar cambios al DOM
+  if (data['ad-tel']) {
+    document.querySelectorAll('a[href^="tel"]').forEach(function(a) {
+      a.href = 'tel:+504' + data['ad-tel'].replace(/\D/g,'');
+      a.textContent = data['ad-tel'];
+    });
+  }
+  if (data['ad-wa']) {
+    var waNum = data['ad-wa'].replace(/\D/g,'');
+    document.querySelectorAll('a[href*="wa.me"]').forEach(function(a) {
+      a.href = a.href.replace(/wa\.me\/\d+/, 'wa.me/' + waNum);
+    });
+  }
+  if (data['ad-htitle']) {
+    var h1 = document.querySelector('.hero h1');
+    if (h1) h1.innerHTML = data['ad-htitle'];
+  }
+  if (data['ad-hsub']) {
+    var hp = document.querySelector('.hero p');
+    if (hp) hp.textContent = data['ad-hsub'];
+  }
+  if (data['ad-horario']) {
+    var hi = document.querySelectorAll('.info-item p');
+    if (hi[1]) hi[1].textContent = data['ad-horario'];
+  }
+  if (data['ad-dir']) {
+    var di = document.querySelector('.info-item p');
+    if (di) di.innerHTML = data['ad-dir'].replace(/\n/g,'<br>');
+  }
+  if (data['ad-about']) {
+    var ab = document.querySelector('.historia-content p');
+    if (ab) ab.textContent = data['ad-about'];
+  }
+
+  // Videos
+  if (data['ad-vid1']) {
+    var vl1 = document.getElementById('vid1-label');
+    if (vl1) vl1.textContent = data['ad-vid1'];
+  }
+  if (data['ad-vid2']) {
+    var vl2 = document.getElementById('vid2-label');
+    if (vl2) vl2.textContent = data['ad-vid2'];
+  }
+  aplicarVideo3(data['ad-vid3-file'], data['ad-vid3-label']);
+
+  var saved = document.getElementById('adminSaved');
+  saved.classList.add('show');
+  setTimeout(function() { saved.classList.remove('show'); }, 3000);
+}
+
+function aplicarVideo3(archivo, titulo) {
+  var card = document.getElementById('vid3-card');
+  var src  = document.getElementById('vid3-src');
+  var lbl  = document.getElementById('vid3-label');
+  var vid  = document.getElementById('vid3-el');
+  if (!card) return;
+  if (archivo && archivo.trim()) {
+    src.src = 'videos/' + archivo.trim();
+    vid.load();
+    if (titulo) lbl.textContent = titulo;
+    card.style.display = '';
+    // Si la cuadrícula tenía 2 videos, cambiar a 3 columnas en desktop
+    var grid = document.querySelector('.videos-grid');
+    if (grid) grid.style.gridTemplateColumns = 'repeat(3,1fr)';
+  } else {
+    card.style.display = 'none';
+    var grid = document.querySelector('.videos-grid');
+    if (grid) grid.style.gridTemplateColumns = '';
+  }
+}
+
+function adminReset() {
+  if (!confirm('¿Restablecer todo al contenido original?')) return;
+  localStorage.removeItem('lm_admin');
+  ['h0','h1','h2','h3','h4','sv0','sv1','sv2','sv3',
+   'ga0','ga1','ga2','ga3','ga4','ga5','ga6','ga7','ga8','ga9','ga10'].forEach(function(k) {
+    localStorage.removeItem('lm_img_' + k);
+  });
+  location.reload();
+}
+
+// Aplicar todos los cambios guardados al cargar la página
+(function() {
+  // Textos
+  var saved = JSON.parse(localStorage.getItem('lm_admin') || '{}');
+  if (saved['ad-htitle']) { var h1 = document.querySelector('.hero h1'); if (h1) h1.innerHTML = saved['ad-htitle']; }
+  if (saved['ad-hsub'])   { var hp = document.querySelector('.hero p');  if (hp) hp.textContent = saved['ad-hsub']; }
+  if (saved['ad-tel']) {
+    document.querySelectorAll('a[href^="tel"]').forEach(function(a) {
+      a.href = 'tel:+504' + saved['ad-tel'].replace(/\D/g,'');
+      a.textContent = saved['ad-tel'];
+    });
+  }
+  if (saved['ad-vid1']) { var vl1 = document.getElementById('vid1-label'); if (vl1) vl1.textContent = saved['ad-vid1']; }
+  if (saved['ad-vid2']) { var vl2 = document.getElementById('vid2-label'); if (vl2) vl2.textContent = saved['ad-vid2']; }
+  aplicarVideo3(saved['ad-vid3-file'], saved['ad-vid3-label']);
+
+  // Fotos
+  ['h0','h1','h2','h3','h4',
+   'sv0','sv1','sv2','sv3',
+   'ga0','ga1','ga2','ga3','ga4','ga5','ga6','ga7','ga8','ga9','ga10'].forEach(function(k) {
+    var s = localStorage.getItem('lm_img_' + k);
+    if (s) apAplicar(k, s);
+  });
+})();
+
+/* ── POPUP PROMOCIONAL ── */
+(function() {
+  var key = 'lm_promo_' + new Date().getFullYear() + '_' + (new Date().getMonth() + 1);
+  if (!localStorage.getItem(key)) {
+    setTimeout(function() {
+      document.getElementById('promoOverlay').classList.add('show');
+    }, 2200);
+  }
+})();
+
+function promoClose(e, force) {
+  if (force || (e && e.target === document.getElementById('promoOverlay'))) {
+    document.getElementById('promoOverlay').classList.remove('show');
+    var key = 'lm_promo_' + new Date().getFullYear() + '_' + (new Date().getMonth() + 1);
+    localStorage.setItem(key, '1');
+  }
+}
+
+function promoWA() {
+  window.open('https://wa.me/50489642027?text=Hola%2C%20vi%20la%20promoci%C3%B3n%20de%20junio%20en%20La%20Majada%20y%20quiero%20reservar', '_blank');
+  promoClose(null, true);
+}
+
+/* ── FORMULARIO → WHATSAPP ── */
+function enviarWA(e) {
+  e.preventDefault();
+  var fn = document.getElementById('fn').value;
+  var ft = document.getElementById('ft').value;
+  var fe = document.getElementById('fe').value;
+  var fs = document.getElementById('fs').value;
+  var fd = document.getElementById('fd').value;
+  var fm = document.getElementById('fm').value;
+
+  var txt = '🌿 *Nueva solicitud – La Majada*\n\n' +
+    '👤 *Nombre:* ' + fn + '\n' +
+    '📞 *Teléfono:* ' + ft + '\n' +
+    (fe ? '📧 *Email:* ' + fe + '\n' : '') +
+    '🎉 *Servicio:* ' + fs + '\n' +
+    (fd ? '📅 *Fecha:* ' + fd + '\n' : '') +
+    (fm ? '\n💬 ' + fm : '');
+
+  window.open('https://wa.me/50489642027?text=' + encodeURIComponent(txt), '_blank');
+
+  var t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 4000);
+  document.getElementById('reservaForm').reset();
+}
+</script>
+</body>
+</html>
